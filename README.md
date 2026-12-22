@@ -44,7 +44,7 @@ Title pulls stop at 60 credits left, because the key is shared with your NFL (~2
 | `scripts/history.py` | Pulls past futures prices (kept in GitHub's cache, not committed) |
 | `scripts/names.py` · `ratings.py` | Team matching · results and game-line ratings |
 | `scripts/backtest.py` | Phase 1 report |
-| `data/hist/games.csv.gz` | 230,000 past games, about 95,000 with a point spread or moneyline |
+| `games_1.csv` to `games_4.csv` | 230,000 past games, about 95,000 with a point spread or moneyline |
 | `tests/` | `python tests/test_offline.py`, `python tests/test_backtest.py none`, `python tests/test_backtest.py over` |
 
 ## Troubleshooting
@@ -52,6 +52,7 @@ Title pulls stop at 60 credits left, because the key is shared with your NFL (~2
 |---|---|
 | `STOPPED: the history site stopped answering` | Run it again in an hour; it resumes |
 | `STOPPED: no futures prices came back` | ESPN is down. Run it again later |
+| `STOPPED: missing games_N.csv` | Upload that file to the main folder of the repo |
 | `backtest` isn't in the mode list | Upgrade step 2 |
 | `Save results` fails (403) | Settings → Actions → General → Workflow permissions → Read and write |
 | Anything else | Send Claude the last 15 lines of the red step |
