@@ -94,9 +94,7 @@ def main():
     common.Fetch.get = fake
     history.pull(); n = calls[0]
     history.pull(); assert calls[0] == n + 1, "resume should only pull the failed page"
-    backtest.ROOT_REPORT = tmp
     backtest.ROOT = tmp
-    import shutil; os.makedirs(os.path.join(tmp, "data", "hist")); shutil.copy(os.path.join(HERE, "..", "data", "hist", "games.csv.gz"), os.path.join(tmp, "data", "hist"))
     backtest.main()
     rep = open(os.path.join(tmp, "reports", "phase1_report.md"), encoding="utf-8").read()
     if "--show" in sys.argv:
