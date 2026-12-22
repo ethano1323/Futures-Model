@@ -18,8 +18,24 @@ P = {
 }
 
 
+def read_games():
+    """Past games: games_1.csv ... games_4.csv in the main folder (or data/hist), else the single compressed file."""
+    for d in (ROOT, os.path.join(ROOT, "data", "hist")):
+        parts = [os.path.join(d, f"games_{i}.csv") for i in range(1, 5)]
+        have = [p for p in parts if os.path.exists(p)]
+        if len(have) == 4:
+            return pd.concat([pd.read_csv(p, low_memory=False) for p in parts], ignore_index=True)
+        if have:
+            raise SystemExit("STOPPED: missing " + ", ".join(os.path.basename(p) for p in parts if p not in have) + ". Upload it next to the other games files.")
+    for d in (os.path.join(ROOT, "data", "hist"), ROOT):
+        for n in ("games.csv.gz", "games.csv"):
+            if os.path.exists(os.path.join(d, n)):
+                return pd.read_csv(os.path.join(d, n), low_memory=False)
+    raise SystemExit("STOPPED: past games not found. Upload games_1.csv to games_4.csv to the main folder of the repo.")
+
+
 def load_games():
-    g = pd.read_csv(os.path.join(ROOT, "data", "hist", "games.csv.gz"), low_memory=False)
+    g = read_games()
     g["date"] = pd.to_datetime(g.date)
     for lg, i in g.groupby("league").groups.items():
         for c in ("home", "away"):

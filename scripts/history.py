@@ -153,4 +153,6 @@ def table(c, games):
 
 
 if __name__ == "__main__":
+    from ratings import read_games
+    print(f"{len(read_games()):,} past games found")   # stop now, not after the long pull
     pull()
