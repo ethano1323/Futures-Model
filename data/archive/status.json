@@ -1,0 +1,51 @@
+{
+ "date": "2026-12-21",
+ "leagues": {
+  "NBA": {
+   "season": 2027,
+   "http": 200,
+   "prices": 109,
+   "injuries_http": 200,
+   "injuries": 112
+  },
+  "NHL": {
+   "season": 2027,
+   "http": 200,
+   "prices": 203,
+   "injuries_http": 200,
+   "injuries": 96
+  },
+  "CBB": {
+   "season": 2027,
+   "http": 200,
+   "prices": 420,
+   "injuries_http": 200,
+   "injuries": 0
+  },
+  "MLB": {
+   "season": 2027,
+   "http": 200,
+   "prices": 225,
+   "injuries_http": 200,
+   "injuries": 147
+  },
+  "NFL": {
+   "season": 2026,
+   "http": 200,
+   "prices": 131,
+   "injuries_http": 200,
+   "injuries": 800
+  },
+  "CFB": {
+   "season": 2026,
+   "http": 200,
+   "prices": 16,
+   "injuries_http": 200,
+   "injuries": 3
+  }
+ },
+ "odds_api": [
+  "No ODDS_API_KEY secret found, so title odds from other books were skipped."
+ ],
+ "prices": 1104
+}
