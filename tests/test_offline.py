@@ -82,6 +82,8 @@ def fake(self, url, params=None, tries=3, timeout=30, headers=None):
             {"status": "Out", "date": "2026-12-19T21:43Z", "athlete": {"displayName": "A B", "position": {"abbreviation": "G"}}, "details": {"type": "Achilles", "returnDate": "2027-01-10"}},
             {"status": "Out", "athlete": {"displayName": "C D"}}]}]})
     if url.endswith("/scoreboard"):
+        if "-" in p.get("dates", ""):
+            return 400, None                      # ESPN rejects date ranges
         return 200, R({"events": [{"id": str(i)} for i in range(8)]})
     if url.endswith("/odds"):
         return 200, R({"items": [{"spread": -3.5, "homeTeamOdds": {"moneyLine": -150}, "awayTeamOdds": {"moneyLine": 130}}]})
@@ -95,7 +97,7 @@ def main():
     want = {"NBA - Winner": "title", "NCAA(F) - Championship": "title", "MLB - National League - Winner": "conference", "Pro Football (N) West Division": "division",
             "NCAA(B) - To Make The Final 4": "reach a round", "NCAA(F) - Playoff - To reach the Semifinals": "reach a round", "NHL - Hart Trophy Winner": "award/player",
             "NBA - 6th Man of the Year": "award/player", "MLB  - World Series - Winner": "title", "NCAAF - FCS Championship Winner": "other",
-            "NBA - In-Season West Group B Winner": "in-season cup", "NCAA(F) - Fred Biletnikoff Award": "award/player", "Total Regular Season Rushing TDs": "award/player"}
+            "NBA - In-Season West Group B Winner": "in-season cup", "NCAA(F) - Fred Biletnikoff Award": "award/player", "Total Regular Season Rushing TDs": "award/player", "Pro Football (A) - Winner": "conference"}
     for n, f in want.items():
         assert common.family(n) == f, (n, common.family(n))
     # rows with blanks and a gap column still line up
@@ -111,7 +113,7 @@ def main():
         rep = open(os.path.join(tmp, "reports", "data_check.md"), encoding="utf-8").read()
         nfl = next(l for l in rep.splitlines() if l.startswith("| NFL |"))
         assert "18 dates a season" in nfl, nfl
-        assert len(PAID) == 6
+        assert len(PAID) == 6 and "| NBA | 2026: 6/6" in rep
         # same-day rerun without the odds pull keeps the paid rows
         rows, *_ = archive.run(odds=False)
         assert len(PAID) == 6 and any(r["source"] == "oddsapi" for r in rows)
