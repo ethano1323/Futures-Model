@@ -1,0 +1,25 @@
+{
+ "features": [
+  "logq",
+  "s",
+  "luck",
+  "form",
+  "move",
+  "ds"
+ ],
+ "weights": [
+  0.8828,
+  0.3289,
+  0.1654,
+  0.0264,
+  0.0582,
+  0.0755
+ ],
+ "verdicts": {
+  "D1": "fail",
+  "D2": "fail",
+  "V1": "weak",
+  "V2": "weak",
+  "V3": "fail"
+ }
+}
