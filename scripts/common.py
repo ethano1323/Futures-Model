@@ -118,6 +118,8 @@ def family(name):
         return "win total"
     if "division" in n:
         return "division"
+    if re.search(r"\(a\)|\(n\)|\bafc\b|\bnfc\b", n) and "super bowl" not in n:
+        return "conference"
     if re.search(r"conference|national league|american league|conf\b", n):
         return "conference"
     if re.search(r"super bowl|world series|stanley cup|championship|- winner|champion|title", n):
@@ -280,7 +282,21 @@ def _int(v):
         return 1
 
 
-def parse_history(html):
+def parse_tables(html):
+    """Every odds table on the page, in order, each with the heading that sits above it."""
+    out = []
+    for tb in BeautifulSoup(html, "html.parser").find_all("table"):
+        if tb.find("table"):
+            continue
+        r = parse_history(str(tb), least=2)
+        if r:
+            h = tb.find_previous(["h1", "h2", "h3", "h4", "h5", "strong", "b"])
+            r["title"] = " ".join(h.get_text(" ").split())[:60] if h else ""
+            out.append(r)
+    return out
+
+
+def parse_history(html, least=4):
     """Largest odds table on the page -> dict(columns, rows, header, sample, winner, aligned) or None.
     columns: [(index, group, label, phase)], rows: [(team, {index: price})]"""
     best = None
@@ -288,7 +304,7 @@ def parse_history(html):
         trs = [t for t in tb.find_all("tr") if t.find_parent("table") is tb]
         g = _grid(trs)
         data = [i for i, l in enumerate(g) if l and l[0] and sum(parse_american(x) is not None for x in l[1:]) >= 1]
-        if len(data) < 4 or (best and len(data) <= len(best[1])):
+        if len(data) < least or (best and len(data) <= len(best[1])):
             continue
         best = (g, data)
     if not best:
@@ -304,9 +320,10 @@ def parse_history(html):
         group = head[0][c] if head and c < len(head[0]) else ""
         label = head[-1][c] if head and c < len(head[-1]) else ""
         cols.append((c, group, label, phase(group, label)))
+    won = [any(re.search(r"winner|\bwon\b", x, re.I) for x in g[i][1:]) for i in data]
     winner = any(re.search(r"winner|won|champion", x, re.I) for i in data for x in g[i][1:])
     rows = [(g[i][0], {c: parse_american(g[i][c]) for c, *_ in cols if c < len(g[i]) and parse_american(g[i][c]) is not None}) for i in data]
-    return dict(columns=cols, rows=rows, header=head, sample=g[data[0]], winner=winner,
+    return dict(columns=cols, rows=rows, header=head, sample=g[data[0]], winner=winner, won=won,
                 aligned=bool(head) and len(head[-1]) == len(g[data[0]]) and all(l for _, _, l, _ in cols))
 
 

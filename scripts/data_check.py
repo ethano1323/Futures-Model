@@ -1,6 +1,7 @@
 """Phase 0: measure what free futures data exists for each league, then write reports/data_check.md."""
 import os, random, re, sys
 from collections import Counter, defaultdict
+from datetime import date, timedelta
 from urllib.parse import parse_qs, urljoin, urlparse
 
 from bs4 import BeautifulSoup
@@ -100,16 +101,15 @@ def history(fx, lg):
 
 def game_lines(fx, lg):
     """Share of past games with an ESPN line, by season. These lines give the market's own team ratings."""
-    day = dict(NFL="1112", CFB="1111", NBA="0115", NHL="0115", CBB="0118", MLB="0715")[lg]
-    span = dict(NFL=6, CFB=1, NBA=2, NHL=2, CBB=1, MLB=6)[lg]
+    # ESPN rejects date ranges, so this samples one busy day per season.
+    day = dict(CFB=(11, 5), NBA=(1, 5), NHL=(1, 5), CBB=(1, 5), MLB=(7, 5), NFL=(11, 6))[lg]
     cur, out = current_season(lg), {}
     for season in range(cur - 1, cur - 9, -2):
-        a, b = f"{season}{day}", f"{season}{int(day) + span:04d}"
-        params = {"dates": f"{a}-{b}", "limit": 300}
-        if lg == "CFB":
-            params["groups"] = 80
-        if lg == "CBB":
-            params["groups"] = 50
+        d = date(season, day[0], 14)
+        d += timedelta(days=(day[1] - d.weekday()) % 7)
+        params = {"dates": f"{d:%Y%m%d}"}
+        if lg in ("CFB", "CBB"):
+            params.update(groups=80 if lg == "CFB" else 50, limit=300)
         _, js = fx.json(f"{SITE}/{LEAGUES[lg]['espn']}/scoreboard", params)
         ev = [e["id"] for e in (js or {}).get("events", []) if e.get("id")]
         random.Random(7).shuffle(ev)
