@@ -4,10 +4,10 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "check = full Phase 0 report, archive = save today's prices"
+        description: "backtest = Phase 1 report, check = Phase 0 report, archive = save today's prices"
         type: choice
-        options: [check, archive]
-        default: check
+        options: [backtest, check, archive]
+        default: backtest
   schedule:
     - cron: "23 14 * * *"   # 8:23 AM Central (9:23 AM in daylight time), every day
 
@@ -21,7 +21,7 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v5
         with:
@@ -35,6 +35,25 @@ jobs:
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
         run: python scripts/data_check.py
+      - name: Load saved price history
+        if: github.event_name == 'workflow_dispatch' && inputs.mode == 'backtest'
+        uses: actions/cache/restore@v4
+        with:
+          path: data/cache
+          key: history-${{ github.run_id }}
+          restore-keys: history-
+      - name: Pull past futures prices
+        if: github.event_name == 'workflow_dispatch' && inputs.mode == 'backtest'
+        run: python scripts/history.py
+      - name: Keep price history
+        if: always() && github.event_name == 'workflow_dispatch' && inputs.mode == 'backtest'
+        uses: actions/cache/save@v4
+        with:
+          path: data/cache
+          key: history-${{ github.run_id }}
+      - name: Phase 1 backtest
+        if: github.event_name == 'workflow_dispatch' && inputs.mode == 'backtest'
+        run: python scripts/backtest.py
       - name: Save today's prices
         if: github.event_name == 'schedule' || inputs.mode == 'archive'
         env:
