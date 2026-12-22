@@ -1,0 +1,51 @@
+name: Futures data
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "check = full Phase 0 report, archive = save today's prices"
+        type: choice
+        options: [check, archive]
+        default: check
+  schedule:
+    - cron: "23 14 * * *"   # 8:23 AM Central (9:23 AM in daylight time), every day
+
+permissions:
+  contents: write
+
+concurrency:
+  group: futures-data
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -q -r requirements.txt
+      - name: Phase 0 data check
+        if: github.event_name == 'workflow_dispatch' && inputs.mode == 'check'
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+        run: python scripts/data_check.py
+      - name: Save today's prices
+        if: github.event_name == 'schedule' || inputs.mode == 'archive'
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+        run: python scripts/archive.py
+      - name: Save results
+        run: |
+          git config user.name "futures-bot"
+          git config user.email "futures-bot@users.noreply.github.com"
+          git add data reports
+          git diff --cached --quiet && echo "Nothing new" && exit 0
+          git commit -m "Futures data $(date -u +%F)"
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push
