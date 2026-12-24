@@ -1,12 +1,12 @@
 {
- "date": "2026-12-23",
+ "date": "2026-12-24",
  "leagues": {
   "NBA": {
    "season": 2027,
    "http": 200,
-   "prices": 240,
+   "prices": 183,
    "injuries_http": 200,
-   "injuries": 124
+   "injuries": 108
   },
   "NHL": {
    "season": 2027,
@@ -18,7 +18,7 @@
   "CBB": {
    "season": 2027,
    "http": 200,
-   "prices": 400,
+   "prices": 410,
    "injuries_http": 200,
    "injuries": 0
   },
@@ -47,5 +47,5 @@
  "odds_api": [
   "Multi-book title odds are pulled on Tuesdays only."
  ],
- "prices": 1099
+ "prices": 1052
 }
