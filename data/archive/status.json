@@ -1,24 +1,24 @@
 {
- "date": "2026-12-29",
+ "date": "2026-12-30",
  "leagues": {
   "NBA": {
    "season": 2027,
    "http": 200,
-   "prices": 216,
+   "prices": 201,
    "injuries_http": 200,
-   "injuries": 116
+   "injuries": 114
   },
   "NHL": {
    "season": 2027,
    "http": 200,
-   "prices": 294,
+   "prices": 297,
    "injuries_http": 200,
-   "injuries": 95
+   "injuries": 90
   },
   "CBB": {
    "season": 2027,
    "http": 200,
-   "prices": 295,
+   "prices": 255,
    "injuries_http": 200,
    "injuries": 0
   },
@@ -32,7 +32,7 @@
   "NFL": {
    "season": 2026,
    "http": 200,
-   "prices": 113,
+   "prices": 112,
    "injuries_http": 200,
    "injuries": 800
   },
@@ -45,13 +45,7 @@
   }
  },
  "odds_api": [
-  "NBA: 4 books (BetMGM, BetOnline.ag, BetRivers, FanDuel)",
-  "NHL: 4 books (BetMGM, BetOnline.ag, BetRivers, FanDuel)",
-  "CBB: 4 books (BetMGM, BetRivers, DraftKings, FanDuel)",
-  "MLB: title market listed but not open right now",
-  "NFL: 6 books (BetMGM, BetOnline.ag, BetRivers, Bovada, FanDuel, LowVig.ag)",
-  "CFB: 5 books (BetMGM, BetOnline.ag, BetRivers, DraftKings, FanDuel)",
-  "Credits left this month: 310"
+  "Multi-book title odds are pulled on Tuesdays only."
  ],
- "prices": 2087
+ "prices": 1106
 }
