@@ -1,24 +1,24 @@
 {
- "date": "2026-12-31",
+ "date": "2027-01-01",
  "leagues": {
   "NBA": {
    "season": 2027,
    "http": 200,
-   "prices": 108,
+   "prices": 257,
    "injuries_http": 200,
-   "injuries": 122
+   "injuries": 129
   },
   "NHL": {
    "season": 2027,
    "http": 200,
-   "prices": 78,
+   "prices": 86,
    "injuries_http": 200,
-   "injuries": 106
+   "injuries": 105
   },
   "CBB": {
    "season": 2027,
    "http": 200,
-   "prices": 365,
+   "prices": 352,
    "injuries_http": 200,
    "injuries": 0
   },
@@ -32,14 +32,14 @@
   "NFL": {
    "season": 2026,
    "http": 200,
-   "prices": 115,
+   "prices": 104,
    "injuries_http": 200,
    "injuries": 800
   },
   "CFB": {
    "season": 2026,
    "http": 200,
-   "prices": 14,
+   "prices": 10,
    "injuries_http": 200,
    "injuries": 3
   }
@@ -47,5 +47,5 @@
  "odds_api": [
   "Multi-book title odds are pulled on Tuesdays only."
  ],
- "prices": 905
+ "prices": 1034
 }
